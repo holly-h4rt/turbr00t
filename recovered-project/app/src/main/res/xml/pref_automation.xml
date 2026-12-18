@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" android:title="@string/automation">
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/remove_link_after_download_finish"
+        android:key="idm_pref_remove_link_download_finish"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.EPreference
+        android:title="@string/move_files_download_finish"
+        android:key="idm_pref_move_files_download_finish"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.EEditTextPreference
+        android:title="@string/remove_links_after_title"
+        android:key="idm_pref_delete_links_after_days"
+        android:summary="@string/remove_links_after_desc"
+        android:inputType="number"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/remove_finished_links"
+        android:key="idm_pref_delete_links_after_days_only_finished"
+        android:defaultValue="true"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/switch_off_wifi_on_all_downloads_finish"
+        android:key="switch_off_wifi_all_downloads_finish"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/switch_off_wifi_on_all_downloads_finish_only"
+        android:key="switch_off_wifi_all_downloads_finish_only"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.EListPreference
+        android:entries="@array/all_download_finished_actions"
+        android:title="@string/app_behavior_all_download_stopped"
+        android:key="idm_pref_adfa"
+        android:defaultValue="1"
+        android:positiveButtonText="@null"
+        android:negativeButtonText="@null"
+        android:entryValues="@array/all_download_finished_action_values"/>
+</PreferenceScreen>

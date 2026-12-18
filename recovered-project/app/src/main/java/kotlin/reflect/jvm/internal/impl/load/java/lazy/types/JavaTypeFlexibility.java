@@ -1,0 +1,37 @@
+package kotlin.reflect.jvm.internal.impl.load.java.lazy.types;
+
+import i.pg0;
+import i.y21;
+
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: RBMods */
+/* loaded from: classes3.dex */
+public final class JavaTypeFlexibility {
+    private static final /* synthetic */ pg0 $ENTRIES;
+    private static final /* synthetic */ JavaTypeFlexibility[] $VALUES;
+    public static final JavaTypeFlexibility INFLEXIBLE = new JavaTypeFlexibility("INFLEXIBLE", 0);
+    public static final JavaTypeFlexibility FLEXIBLE_UPPER_BOUND = new JavaTypeFlexibility("FLEXIBLE_UPPER_BOUND", 1);
+    public static final JavaTypeFlexibility FLEXIBLE_LOWER_BOUND = new JavaTypeFlexibility("FLEXIBLE_LOWER_BOUND", 2);
+
+    private static final /* synthetic */ JavaTypeFlexibility[] $values() {
+        return new JavaTypeFlexibility[]{INFLEXIBLE, FLEXIBLE_UPPER_BOUND, FLEXIBLE_LOWER_BOUND};
+    }
+
+    static {
+        JavaTypeFlexibility[] $values = $values();
+        $VALUES = $values;
+        $ENTRIES = y21.m10000($values);
+    }
+
+    private JavaTypeFlexibility(String str, int i2) {
+    }
+
+    public static JavaTypeFlexibility valueOf(String str) {
+        return (JavaTypeFlexibility) Enum.valueOf(JavaTypeFlexibility.class, str);
+    }
+
+    public static JavaTypeFlexibility[] values() {
+        return (JavaTypeFlexibility[]) $VALUES.clone();
+    }
+}

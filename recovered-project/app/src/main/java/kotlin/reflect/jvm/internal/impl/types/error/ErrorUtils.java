@@ -1,0 +1,138 @@
+package kotlin.reflect.jvm.internal.impl.types.error;
+
+import i.bd3;
+import i.xf0;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Set;
+import kotlin.reflect.jvm.internal.impl.descriptors.DeclarationDescriptor;
+import kotlin.reflect.jvm.internal.impl.descriptors.ModuleDescriptor;
+import kotlin.reflect.jvm.internal.impl.descriptors.PropertyDescriptor;
+import kotlin.reflect.jvm.internal.impl.name.Name;
+import kotlin.reflect.jvm.internal.impl.types.KotlinType;
+import kotlin.reflect.jvm.internal.impl.types.TypeConstructor;
+import kotlin.reflect.jvm.internal.impl.types.TypeProjection;
+import kotlin.reflect.jvm.internal.impl.types.typeUtil.TypeUtilsKt;
+
+/* compiled from: RBMods */
+/* loaded from: classes3.dex */
+public final class ErrorUtils {
+    private static final ErrorClassDescriptor errorClass;
+    private static final PropertyDescriptor errorProperty;
+    private static final Set<PropertyDescriptor> errorPropertyGroup;
+    private static final KotlinType errorPropertyType;
+    private static final KotlinType errorTypeForLoopInSupertypes;
+    public static final ErrorUtils INSTANCE = new ErrorUtils();
+    private static final ModuleDescriptor errorModule = ErrorModuleDescriptor.INSTANCE;
+
+    static {
+        Name special = Name.special(String.format(ErrorEntity.ERROR_CLASS.getDebugText(), Arrays.copyOf(new Object[]{"unknown class"}, 1)));
+        special.getClass();
+        errorClass = new ErrorClassDescriptor(special);
+        errorTypeForLoopInSupertypes = createErrorType(ErrorTypeKind.CYCLIC_SUPERTYPES, new String[0]);
+        errorPropertyType = createErrorType(ErrorTypeKind.ERROR_PROPERTY_TYPE, new String[0]);
+        ErrorPropertyDescriptor errorPropertyDescriptor = new ErrorPropertyDescriptor();
+        errorProperty = errorPropertyDescriptor;
+        errorPropertyGroup = bd3.m3770(errorPropertyDescriptor);
+    }
+
+    private ErrorUtils() {
+    }
+
+    public static final ErrorScope createErrorScope(ErrorScopeKind errorScopeKind, boolean z, String... strArr) {
+        errorScopeKind.getClass();
+        strArr.getClass();
+        return z ? new ThrowingScope(errorScopeKind, (String[]) Arrays.copyOf(strArr, strArr.length)) : new ErrorScope(errorScopeKind, (String[]) Arrays.copyOf(strArr, strArr.length));
+    }
+
+    public static final ErrorScope createErrorScope(ErrorScopeKind errorScopeKind, String... strArr) {
+        errorScopeKind.getClass();
+        strArr.getClass();
+        return createErrorScope(errorScopeKind, false, (String[]) Arrays.copyOf(strArr, strArr.length));
+    }
+
+    public static final ErrorType createErrorType(ErrorTypeKind errorTypeKind, String... strArr) {
+        errorTypeKind.getClass();
+        strArr.getClass();
+        return INSTANCE.createErrorTypeWithArguments(errorTypeKind, xf0.f16260, (String[]) Arrays.copyOf(strArr, strArr.length));
+    }
+
+    public static final boolean isError(DeclarationDescriptor declarationDescriptor) {
+        if (declarationDescriptor != null) {
+            ErrorUtils errorUtils = INSTANCE;
+            if (errorUtils.isErrorClass(declarationDescriptor) || errorUtils.isErrorClass(declarationDescriptor.getContainingDeclaration()) || declarationDescriptor == errorModule) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private final boolean isErrorClass(DeclarationDescriptor declarationDescriptor) {
+        return declarationDescriptor instanceof ErrorClassDescriptor;
+    }
+
+    public static final boolean isUninferredTypeVariable(KotlinType kotlinType) {
+        if (kotlinType == null) {
+            return false;
+        }
+        TypeConstructor constructor = kotlinType.getConstructor();
+        return (constructor instanceof ErrorTypeConstructor) && ((ErrorTypeConstructor) constructor).getKind() == ErrorTypeKind.UNINFERRED_TYPE_VARIABLE;
+    }
+
+    public final ErrorType createErrorType(ErrorTypeKind errorTypeKind, TypeConstructor typeConstructor, String... strArr) {
+        errorTypeKind.getClass();
+        typeConstructor.getClass();
+        strArr.getClass();
+        return createErrorTypeWithArguments(errorTypeKind, xf0.f16260, typeConstructor, (String[]) Arrays.copyOf(strArr, strArr.length));
+    }
+
+    public final ErrorTypeConstructor createErrorTypeConstructor(ErrorTypeKind errorTypeKind, String... strArr) {
+        errorTypeKind.getClass();
+        strArr.getClass();
+        return new ErrorTypeConstructor(errorTypeKind, (String[]) Arrays.copyOf(strArr, strArr.length));
+    }
+
+    public final ErrorType createErrorTypeWithArguments(ErrorTypeKind errorTypeKind, List<? extends TypeProjection> list, TypeConstructor typeConstructor, String... strArr) {
+        errorTypeKind.getClass();
+        list.getClass();
+        typeConstructor.getClass();
+        strArr.getClass();
+        return new ErrorType(typeConstructor, createErrorScope(ErrorScopeKind.ERROR_TYPE_SCOPE, typeConstructor.toString()), errorTypeKind, list, false, (String[]) Arrays.copyOf(strArr, strArr.length));
+    }
+
+    public final ErrorType createErrorTypeWithArguments(ErrorTypeKind errorTypeKind, List<? extends TypeProjection> list, String... strArr) {
+        errorTypeKind.getClass();
+        list.getClass();
+        strArr.getClass();
+        int length = strArr.length;
+        return createErrorTypeWithArguments(errorTypeKind, list, createErrorTypeConstructor(errorTypeKind, (String[]) Arrays.copyOf(strArr, length)), (String[]) Arrays.copyOf(strArr, length));
+    }
+
+    public final ErrorClassDescriptor getErrorClass() {
+        return errorClass;
+    }
+
+    public final ModuleDescriptor getErrorModule() {
+        return errorModule;
+    }
+
+    public final Set<PropertyDescriptor> getErrorPropertyGroup() {
+        return errorPropertyGroup;
+    }
+
+    public final KotlinType getErrorPropertyType() {
+        return errorPropertyType;
+    }
+
+    public final KotlinType getErrorTypeForLoopInSupertypes() {
+        return errorTypeForLoopInSupertypes;
+    }
+
+    public final String unresolvedTypeAsItIs(KotlinType kotlinType) {
+        kotlinType.getClass();
+        TypeUtilsKt.isUnresolvedType(kotlinType);
+        TypeConstructor constructor = kotlinType.getConstructor();
+        constructor.getClass();
+        return ((ErrorTypeConstructor) constructor).getParam(0);
+    }
+}

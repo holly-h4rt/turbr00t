@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:height="48dp"
+    android:width="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <group
+        android:name="tile_wordmark"
+        android:pivotX="24"
+        android:pivotY="24"
+        android:scaleX="0.9"
+        android:scaleY="0.9"
+        android:translateX="-4">
+        <path
+            android:fillColor="#ffffa428"
+            android:pathData="M9.38,18.3L11.88,18.3L11.88,29.7L9.38,29.7L9.38,21.86L6.89,24.36L6.89,20.79Z"/>
+        <path
+            android:fillColor="#ffffffff"
+            android:pathData="M13.7,23.25A7.49,7.49 0 0 1 18.92,16.85A4.49,8.23 0 0 0 16.68,23.25ZM25.62,23.25A4.49,8.23 0 0 0 23.38,16.85A7.49,7.49 0 0 1 28.6,23.25ZM18.17,23.25A2.99,6.74 0 0 1 24.12,23.25ZM16.68,24.75A4.49,8.23 0 0 0 18.92,31.15A7.49,7.49 0 0 1 13.7,24.75ZM28.6,24.75A7.49,7.49 0 0 1 23.38,31.15A4.49,8.23 0 0 0 25.62,24.75ZM24.12,24.75A2.99,6.74 0 0 1 18.17,24.75ZM30.42,29.7L30.42,18.3L33.09,18.3L35.76,23.64L38.44,18.3L41.11,18.3L41.11,29.7L38.62,29.7L38.62,22.93L36.48,27.21L35.05,27.21L32.91,22.93L32.91,29.7Z"/>
+    </group>
+    <path
+        android:name="plus_badge"
+        android:fillColor="#ffffffff"
+        android:pathData="M38.8,20.4H41V22.9H43.5V25.1H41V27.6H38.8V25.1H36.3V22.9H38.8Z"/>
+</vector>

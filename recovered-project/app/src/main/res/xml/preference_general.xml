@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" android:title="@string/settings_general">
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/disable_pull_refresh_download_list_title"
+        android:key="disable_pull_refresh_download_list"
+        android:summary="@string/disable_pull_refresh_browser_desc"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/donot_select_url_on_address_bar_click"
+        android:key="dont_sel_url_abc"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/show_floating_download_button_bottom_right"
+        android:key="fab_download_br"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/show_floating_button_to_switch_to_download_list"
+        android:key="fab_switch_idm"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/show_switch_to_home_button_left_side"
+        android:key="fab_switch_idm_left_side"
+        android:dependency="fab_switch_idm"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/skip_editor_row_clicked_captured_list"
+        android:key="skip_editor_row_click"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:key="skip_editor_download_click"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/skip_download_editor_download_image_option"
+        android:key="sdedio"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/use_filename_returned_from_server_for_image_download"
+        android:key="ufnrfsfid"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/skip_editor_download_on_download_by_website"
+        android:key="sdebdl"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/flash"
+        android:key="cb_flash"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/block"
+        android:key="cb_images"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/java"
+        android:key="cb_javascript"
+        android:defaultValue="true"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/color_mode"
+        android:key="cb_colormode"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/enable_tab_reordering_tab_drawer"
+        android:key="etrbtd"
+        android:defaultValue="true"/>
+    <idm.internet.download.manager.EPreference
+        android:title="@string/agent"
+        android:key="agent"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:key="cb_req_desktop_persist"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/use_simple_homepage"
+        android:key="use_simple_start_page"
+        android:summary="@string/use_simple_homepage_desc"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.EPreference
+        android:title="@string/home"
+        android:key="home"/>
+    <idm.internet.download.manager.EPreference android:key="search"/>
+    <idm.internet.download.manager.EPreference android:key="suggestions_choice"/>
+    <idm.internet.download.manager.EPreference android:key="rv_img_srch"/>
+    <idm.internet.download.manager.EPreference android:key="search_inc"/>
+    <idm.internet.download.manager.EPreference android:key="suggestions_choice_inc"/>
+    <idm.internet.download.manager.EPreference android:key="rv_img_srch_inc"/>
+</PreferenceScreen>

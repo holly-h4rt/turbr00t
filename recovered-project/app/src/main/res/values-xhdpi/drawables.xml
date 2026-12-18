@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <drawable name="common_full_open_on_phone">LundLeleRBka/f</drawable>
+    <drawable name="dialog_full_holo_dark">LundLeleRBka/g</drawable>
+    <drawable name="dialog_full_holo_light">LundLeleRBka/h</drawable>
+    <drawable name="drawer_left_shadow">LundLeleRBka/i</drawable>
+    <drawable name="drawer_right_shadow">LundLeleRBka/j</drawable>
+    <drawable name="empty">LundLeleRBka/k</drawable>
+    <drawable name="ic_backspace_disabled_dark">LundLeleRBka/l</drawable>
+    <drawable name="ic_backspace_disabled_light">LundLeleRBka/m</drawable>
+    <drawable name="ic_backspace_normal_dark">LundLeleRBka/n</drawable>
+    <drawable name="ic_backspace_normal_light">LundLeleRBka/o</drawable>
+    <drawable name="ic_check_dark_disabled">LundLeleRBka/p</drawable>
+    <drawable name="ic_check_light_disabled">LundLeleRBka/q</drawable>
+    <drawable name="ic_check_normal_dark">LundLeleRBka/r</drawable>
+    <drawable name="ic_check_normal_light">LundLeleRBka/s</drawable>
+    <drawable name="ic_clear_search_holo_light">LundLeleRBka/t</drawable>
+    <drawable name="ic_search_holo_light">LundLeleRBka/u</drawable>
+    <drawable name="list_selector_disabled_holo_light">LundLeleRBka/v</drawable>
+    <drawable name="notification_bg_low_normal">LundLeleRBka/w</drawable>
+    <drawable name="notification_bg_low_pressed">LundLeleRBka/x</drawable>
+    <drawable name="notification_bg_normal">LundLeleRBka/y</drawable>
+    <drawable name="notification_bg_normal_pressed">LundLeleRBka/z</drawable>
+    <drawable name="notify_panel_notification_icon_bg">LundLeleRBka/00</drawable>
+    <drawable name="tv_banner">LundLeleRBka/01</drawable>
+</resources>

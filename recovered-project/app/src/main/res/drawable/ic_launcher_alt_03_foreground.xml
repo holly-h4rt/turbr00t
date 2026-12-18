@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:height="48dp"
+    android:width="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <group
+        android:name="tile_wordmark"
+        android:pivotX="24"
+        android:pivotY="24"
+        android:scaleX="0.9"
+        android:scaleY="0.9"
+        android:translateX="-4">
+        <path
+            android:fillColor="#ffffa428"
+            android:pathData="M10.39,17.4L13.27,17.4L13.27,30.6L10.39,30.6L10.39,21.52L7.5,24.41L7.5,20.29Z"/>
+        <path
+            android:fillColor="#ffffffff"
+            android:pathData="M15.34,17.4L19.46,17.4A6.6,6.6 0 0 1 19.46,30.6L15.34,30.6ZM18.23,27.71L19.46,27.71A3.71,3.71 0 0 0 19.46,20.29L18.23,20.29ZM28.12,30.6L28.12,17.4L31.22,17.4L34.31,23.59L37.41,17.4L40.5,17.4L40.5,30.6L37.61,30.6L37.61,22.76L35.14,27.71L33.49,27.71L31.01,22.76L31.01,30.6Z"/>
+    </group>
+    <path
+        android:name="plus_badge"
+        android:fillColor="#ffffffff"
+        android:pathData="M38.8,20.4H41V22.9H43.5V25.1H41V27.6H38.8V25.1H36.3V22.9H38.8Z"/>
+</vector>

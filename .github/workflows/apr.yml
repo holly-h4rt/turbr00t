@@ -1,0 +1,161 @@
+# .github/workflows/apk-reverse.yml  
+name: apk-reverse  
+  
+on:  
+  workflow_dispatch:  
+    inputs:  
+      package:  
+        description: "Package name (e.g. com.turbr00t.app)"  
+        required: false  
+      run_emulator:  
+        description: "Boot emulator + Frida hooks (slow: +10-20 min)"  
+        type: boolean  
+        default: true  
+      exp_apk:  
+        description: "Expected sha256 of dmr.apk (blank = skip check)"  
+        required: false  
+  
+jobs:  
+  reverse:  
+    runs-on: ubuntu-latest  
+    timeout-minutes: 60  
+    env:  
+      PKG: ${{ github.event.inputs.package }}  
+    steps:  
+      - uses: actions/checkout@v4  
+
+      - name: Check input APK  
+        run: |  
+          test -f dmr.apk || { echo "::error::dmr.apk missing from checkout"; exit 1; }  
+          ls -lh dmr.apk  
+          file dmr.apk  
+          if [ -n "${{ github.event.inputs.exp_apk }}" ]; then  
+            echo "${{ github.event.inputs.exp_apk }}  dmr.apk" | sha256sum -c -  
+          fi  
+          unzip -l dmr.apk | tee apk-listing.txt  
+          echo "--- dex files ---"  
+          unzip -l dmr.apk | grep -E 'classes.*\.dex|lib/.*\.so|META-INF/' || true  
+  
+      - name: Set up Java 17  
+        uses: actions/setup-java@v4  
+        with:  
+          distribution: temurin  
+          java-version: 17  
+  
+      - name: Install tools  
+        run: |  
+          sudo apt-get update -qq  
+          sudo apt-get install -y -qq unzip binutils python3-pip python3-venv aapt
+          # jadx (latest stable release zip)
+          curl -fsSL -o jadx.zip "https://github.com/skylot/jadx/releases/download/v1.5.0/jadx-1.5.0.zip"
+          unzip -q jadx.zip -d "$HOME/jadx"
+          # GITHUB_PATH only applies to later steps, so export it here too
+          export PATH="$HOME/jadx/bin:$PATH"
+          echo "$HOME/jadx/bin" >> "$GITHUB_PATH"
+          jadx --version
+          jadx --help | grep -i map || true
+          # apktool for the static resources pass
+          curl -fsSL -o /tmp/apktool.jar "https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar"
+          # Frida tools for the dynamic stage (PEP 668 blocks system pip)
+          python3 -m venv "$HOME/venv"
+          "$HOME/venv/bin/pip" install --quiet frida-tools objection
+          echo "$HOME/venv/bin" >> "$GITHUB_PATH"
+          "$HOME/venv/bin/frida" --version  
+  
+      - name: Static pass — unpack, mapping, strings, anchors  
+        run: |  
+          set -e  
+          mkdir -p out/static  
+          cd out/static  
+          cp ../../dmr.apk .  
+  
+          # ---- unzip ----  
+          mkdir -p unpacked && unzip -q -o dmr.apk -d unpacked  
+          echo "=== mapping / keep config in APK ==="  
+          find unpacked \( -iname '*mapping*' -o -iname '*proguard*' -o -iname '*.map' \) | tee mapping-files.txt  
+  
+          # ---- DEX string extraction (length-prefixed MUTF-8, not quoted) ----  
+          shopt -s nullglob  
+          dexes=(unpacked/classes*.dex)  
+          : > strings-dex.txt  
+          for d in "${dexes[@]}"; do  
+            strings -n 4 "$d" >> strings-dex.txt  
+          done  
+          sort -u -o strings-dex.txt strings-dex.txt  
+          echo "dex strings: $(wc -l < strings-dex.txt)"  
+          grep -iE 'https?://|token|secret|/api|auth|bearer|sha-?256|aes|rsa|cert|keystore' \
+            strings-dex.txt > strings-interesting.txt || true  
+          wc -l strings-interesting.txt  
+  
+          # ---- apktool: resources + manifest (never renamed by R8) ----  
+          java -jar /tmp/apktool.jar d -f dmr.apk -o apktool_src >/dev/null  
+          echo "=== manifest components ==="  
+          grep -oE 'android:name="[^"]*"' apktool_src/AndroidManifest.xml | sort -u | tee manifest-names.txt  
+  
+          # ---- jadx: source tree (apply mapping if present) ----  
+          map=$(find unpacked -iname '*mapping*.txt' | head -1 || true)  
+          if [ -n "$map" ]; then  
+            echo "using mapping: $map"  
+            jadx -d jadx-out --show-bad-code --deobf --mappings-path "$map" dmr.apk || {  
+              rm -rf jadx-out  
+              jadx -d jadx-out --show-bad-code dmr.apk || true  
+            }  
+          else  
+            jadx -d jadx-out --show-bad-code dmr.apk || true  
+          fi  
+          if [ -d jadx-out/sources ]; then  
+            echo "sources: $(find jadx-out/sources -name '*.java' | wc -l)"  
+          else  
+            echo "::warning::jadx produced no sources dir"  
+            mkdir -p jadx-out/sources  
+          fi  
+  
+          # ---- anchors that survive obfuscation ----  
+          grep -rln 'implements[^{]*okhttp3\.Interceptor' jadx-out/sources > anchors-interceptor.txt 2>/dev/null || true  
+          grep -rln 'extends .*Application\b' jadx-out/sources      > anchors-app.txt 2>/dev/null || true  
+          grep -rln 'forName\|getDeclaredField\|getDeclaredMethod' jadx-out/sources > anchors-reflection.txt 2>/dev/null || true  
+          grep -rn 'retrofit2\.http\.GET\|retrofit2\.http\.POST' jadx-out/sources > anchors-retrofit.txt 2>/dev/null || true  
+          grep -rn '^\s*@GET\|^\s*@POST\|^\s*@PUT\|^\s*@DELETE' jadx-out/sources > annotations-http.txt 2>/dev/null || true  
+          echo "=== annotation survival check (R8 strips without *Annotation*) ==="  
+          if [ -s annotations-http.txt ]; then echo "annotations: PRESENT"; else echo "annotations: STRIPPED (or no Retrofit)"; fi  
+          wc -l anchors-*.txt annotations-http.txt  
+  
+          # ---- native symbol anchors (untouched by R8) ----  
+          for so in unpacked/lib/*/*.so; do  
+            [ -f "$so" ] || continue  
+            echo "=== $so ==="  
+            nm -D --defined-only "$so" 2>/dev/null | grep -i 'Java_\|JNI_' || \
+              strings "$so" | grep -E 'Java_|JNI_' || true  
+          done | tee native-symbols.txt  
+  
+      - name: Enable KVM  
+        if: ${{ inputs.run_emulator }}  
+        run: |  
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | \
+            sudo tee /etc/udev/rules.d/99-kvm4all.rules  
+          sudo udevadm control --reload-rules  
+          sudo udevadm trigger --name-match=kvm  
+          ls -l /dev/kvm  
+  
+      - name: Dynamic pass — emulator + Frida (obfuscation-proof hooks)  
+        if: ${{ inputs.run_emulator }}  
+        uses: reactivecircus/android-emulator-runner@v2  
+        with:  
+          api-level: 30  
+          target: google_apis  
+          arch: x86_64  
+          profile: pixel_5  
+          disable-animations: true  
+          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect  
+          script: bash .github/scripts/dynamic-pass.sh
+  
+      - name: Upload artefacts  
+        if: always()  
+        uses: actions/upload-artifact@v4  
+        with:  
+          name: apk-reverse-${{ github.run_number }}  
+          retention-days: 7  
+          path: |  
+            apk-listing.txt  
+            out/static/  
+            out/dynamic/  

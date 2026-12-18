@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" android:title="@string/bookmark_settings">
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/show_bookmark_folders_first"
+        android:key="bookmark_show_folders_first"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/exclude_bookmarks_search_suggestion"
+        android:key="exclude_bookmark_search_sug"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/allow_bookmarklets_search_suggestion"
+        android:key="allow_bookmarklet_search_sug"
+        android:defaultValue="true"/>
+    <idm.internet.download.manager.EEditTextPreference
+        android:maxLength="3"
+        android:title="@string/bookmark_item_width"
+        android:key="bm_item_width"
+        android:inputType="number"/>
+    <idm.internet.download.manager.EPreference
+        android:title="@string/export_bookmarks"
+        android:key="export_bookmark"/>
+    <idm.internet.download.manager.EPreference
+        android:title="@string/import_backup"
+        android:key="import_bookmark"/>
+    <idm.internet.download.manager.EPreference
+        android:title="@string/action_delete_all_bookmarks"
+        android:key="delete_bookmarks"/>
+</PreferenceScreen>
