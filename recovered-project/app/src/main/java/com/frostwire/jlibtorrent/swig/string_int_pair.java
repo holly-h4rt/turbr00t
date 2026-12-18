@@ -1,0 +1,75 @@
+package com.frostwire.jlibtorrent.swig;
+
+import i.jw0;
+
+/* compiled from: RBMods */
+/* loaded from: classes2.dex */
+public class string_int_pair {
+    protected transient boolean swigCMemOwn;
+    private transient long swigCPtr;
+
+    public string_int_pair() {
+        this(libtorrent_jni.new_string_int_pair__SWIG_0(), true);
+    }
+
+    public string_int_pair(long j, boolean z) {
+        this.swigCMemOwn = z;
+        this.swigCPtr = j;
+    }
+
+    public string_int_pair(string_int_pair string_int_pairVar) {
+        this(libtorrent_jni.new_string_int_pair__SWIG_2(getCPtr(string_int_pairVar), string_int_pairVar), true);
+    }
+
+    public string_int_pair(String str, int i2) {
+        this(libtorrent_jni.new_string_int_pair__SWIG_1(str, i2), true);
+    }
+
+    public static long getCPtr(string_int_pair string_int_pairVar) {
+        if (string_int_pairVar == null) {
+            return 0L;
+        }
+        return string_int_pairVar.swigCPtr;
+    }
+
+    public static long swigRelease(string_int_pair string_int_pairVar) {
+        if (string_int_pairVar == null) {
+            return 0L;
+        }
+        if (!string_int_pairVar.swigCMemOwn) {
+            jw0.m6363("Cannot release ownership as memory is not owned");
+            return 0L;
+        }
+        long j = string_int_pairVar.swigCPtr;
+        string_int_pairVar.swigCMemOwn = false;
+        string_int_pairVar.delete();
+        return j;
+    }
+
+    public synchronized void delete() {
+        long j = this.swigCPtr;
+        if (j != 0) {
+            if (this.swigCMemOwn) {
+                this.swigCMemOwn = false;
+                libtorrent_jni.delete_string_int_pair(j);
+            }
+            this.swigCPtr = 0L;
+        }
+    }
+
+    public String getFirst() {
+        return libtorrent_jni.string_int_pair_first_get(this.swigCPtr, this);
+    }
+
+    public int getSecond() {
+        return libtorrent_jni.string_int_pair_second_get(this.swigCPtr, this);
+    }
+
+    public void setFirst(String str) {
+        libtorrent_jni.string_int_pair_first_set(this.swigCPtr, this, str);
+    }
+
+    public void setSecond(int i2) {
+        libtorrent_jni.string_int_pair_second_set(this.swigCPtr, this, i2);
+    }
+}

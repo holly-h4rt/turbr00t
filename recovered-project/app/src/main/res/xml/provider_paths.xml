@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-path
+        name="external_files"
+        path="."/>
+    <root-path
+        name="sdcard_files"
+        path="/storage/"/>
+    <root-path
+        name="data_files"
+        path="/data/data/com.turbr00t.idm/"/>
+    <files-path
+        name="files"
+        path="."/>
+    <files-path
+        name="no_backup"
+        path="../no_backup/"/>
+    <cache-path
+        name="cache"
+        path="."/>
+</paths>

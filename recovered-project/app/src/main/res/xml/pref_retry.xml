@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" android:title="@string/retry_settings">
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/always_retry_download_title"
+        android:key="always_retry_download"
+        android:summary="@string/always_retry_download_desc"
+        android:defaultValue="false"/>
+    <idm.internet.download.manager.ESwitchPreference
+        android:title="@string/retry"
+        android:key="idm_pref_retry"
+        android:summary="@string/retry_download_error"
+        android:defaultValue="true"/>
+    <idm.internet.download.manager.EEditTextPreference
+        android:hint="@string/unlimited_retries_note"
+        android:title="@string/retry_count"
+        android:key="idm_pref_retry_count"
+        android:dependency="idm_pref_retry"
+        android:defaultValue="999999"
+        android:inputType="number"/>
+    <idm.internet.download.manager.EEditTextPreference
+        android:title="@string/retry_interval"
+        android:key="idm_pref_retry_interval"
+        android:dependency="idm_pref_retry"
+        android:defaultValue="5"
+        android:inputType="number"/>
+</PreferenceScreen>

@@ -1,0 +1,27 @@
+package com.google.android.gms.common.internal;
+
+/* compiled from: RBMods */
+/* loaded from: classes2.dex */
+public final class zzs {
+    private final String zza;
+    private final String zzb;
+    private final boolean zzc;
+
+    public zzs(String str, String str2, boolean z, int i2, boolean z2) {
+        this.zzb = str;
+        this.zza = str2;
+        this.zzc = z2;
+    }
+
+    public final String zza() {
+        return this.zza;
+    }
+
+    public final String zzb() {
+        return this.zzb;
+    }
+
+    public final boolean zzc() {
+        return this.zzc;
+    }
+}

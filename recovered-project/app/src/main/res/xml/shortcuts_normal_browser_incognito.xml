@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:icon="@drawable/shortcut_disable"
+        android:enabled="true"
+        android:shortcutId="incognito_browser_remove_idm_plus"
+        android:shortcutShortLabel="@string/disable"
+        android:shortcutLongLabel="@string/disable">
+        <intent
+            android:targetPackage="com.turbr00t.idm"
+            android:action="android.intent.action.VIEW"
+            android:targetClass="acr.browser.lightning.activity.DisableIncognitoActivityLauncher"/>
+    </shortcut>
+</shortcuts>

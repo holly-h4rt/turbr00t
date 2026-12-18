@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:height="48dp"
+    android:width="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <group
+        android:name="progress_ring"
+        android:pivotX="24"
+        android:pivotY="24"
+        android:scaleX="0.9"
+        android:scaleY="0.9">
+        <path
+            android:pathData="M24,10.43A13.57,13.57 0 1 1 11.25,19.36"
+            android:strokeColor="@drawable/res_0x7f080006_ic_launcher_alt_02_foreground__0"
+            android:strokeWidth="3.54"
+            android:strokeLineCap="round"/>
+    </group>
+    <path
+        android:fillColor="#ffffffff"
+        android:pathData="M25.77,16.45L25.77,27.42L29.31,27.42L24,32.73L18.69,27.42L22.23,27.42L22.23,21.4L18.69,24.94L18.69,19.99L22.23,16.45Z"/>
+    <path
+        android:name="plus_badge"
+        android:fillColor="#ffffffff"
+        android:pathData="M36.9,6.8H39.1V9.3H41.6V11.5H39.1V14H36.9V11.5H34.4V9.3H36.9Z"/>
+</vector>

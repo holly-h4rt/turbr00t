@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="all_download_finished_action_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </array>
+    <array name="all_download_finished_actions">
+        <item>@string/agent_default</item>
+        <item>@string/exit_download_service_no_smart_download</item>
+        <item>@string/exit_app_ui_background</item>
+        <item>@string/exit_app_ui_force</item>
+        <item>@string/exit_app_ui_background_and_exit_download_service_no_smart_download</item>
+        <item>@string/exit_app_ui_force_and_exit_download_service_no_smart_download</item>
+    </array>
+    <array name="assume_strong_biometrics_models">
+        <item>Pixel 4</item>
+        <item>Pixel 4 XL</item>
+    </array>
+    <array name="backup_country_codes">
+        <item>SX</item>
+        <item>BQ</item>
+        <item>CW</item>
+        <item>SS</item>
+    </array>
+    <array name="backup_country_names">
+        <item>Sint Maarten</item>
+        <item>Caribbean Netherlands</item>
+        <item>Curaçao</item>
+        <item>South Sudan</item>
+    </array>
+    <array name="crypto_fingerprint_fallback_prefixes">
+    </array>
+    <array name="crypto_fingerprint_fallback_vendors">
+        <item>samsung</item>
+    </array>
+    <array name="delay_showing_prompt_models">
+        <item>Pixel 4</item>
+        <item>Pixel 4 XL</item>
+    </array>
+    <array name="disable_vibration_link_capture_titles">
+        <item>@string/action_no</item>
+        <item>@string/on_success</item>
+        <item>@string/on_failure</item>
+        <item>@string/on_success_and_failure</item>
+    </array>
+    <array name="disable_vibration_link_capture_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </array>
+    <array name="download_folder">
+        <item>@string/folder_default</item>
+        <item>@string/folder_custom</item>
+    </array>
+    <array name="drm_protected_video_handle_array">
+        <item>@string/action_block</item>
+        <item>@string/action_allow</item>
+        <item>@string/always_ask</item>
+        <item>@string/ask_session</item>
+        <item>@string/ask_persistent</item>
+    </array>
+    <array name="exo_controls_playback_speeds">
+        <item>0.25x</item>
+        <item>0.5x</item>
+        <item>0.75x</item>
+        <item>Normal</item>
+        <item>1.25x</item>
+        <item>1.5x</item>
+        <item>2x</item>
+    </array>
+    <array name="hide_fingerprint_instantly_prefixes">
+        <item>SM-A50</item>
+        <item>SM-G973</item>
+        <item>SM-G975</item>
+        <item>SM-G977</item>
+        <item>SM-G770</item>
+        <item>SM-N970</item>
+        <item>SM-N971</item>
+        <item>SM-N975</item>
+        <item>SM-N976</item>
+        <item>SM-N770</item>
+        <item>SC-03L</item>
+        <item>SC-04L</item>
+        <item>SC-05L</item>
+        <item>SC-01M</item>
+        <item>SCV41</item>
+        <item>SCV42</item>
+        <item>SCV45</item>
+    </array>
+    <array name="homepage">
+        <item>@string/action_homepage</item>
+        <item>@string/action_blank</item>
+        <item>@string/action_bookmarks</item>
+        <item>@string/action_webpage</item>
+    </array>
+    <array name="keyguard_biometric_and_credential_exclude_vendors">
+    </array>
+    <array name="languages">
+        <item>English</item>
+        <item>Default(Android OS)</item>
+        <item>हिंदी</item>
+        <item>Türkçe</item>
+        <item>Afrikaans</item>
+        <item>Amharic</item>
+        <item>Chinese(Traditional)</item>
+        <item>Chinese(Simplified)</item>
+        <item>Czech</item>
+        <item>Español</item>
+        <item>Español(Latin America)</item>
+        <item>French</item>
+        <item>German</item>
+        <item>Greek</item>
+        <item>עברית</item>
+        <item>Italiano</item>
+        <item>Indonesian</item>
+        <item>Japanese</item>
+        <item>한국어</item>
+        <item>Kurdî</item>
+        <item>Magyar</item>
+        <item>Persian(فارسی)</item>
+        <item>Português</item>
+        <item>Português(Brazil)</item>
+        <item>Русский</item>
+        <item>Polish</item>
+        <item>Slovak</item>
+        <item>Serbian</item>
+        <item>Ukrainian</item>
+        <item>Vietnamese</item>
+        <item>العربية</item>
+    </array>
+    <array name="languages_iso_code">
+        <item>en</item>
+        <item>default</item>
+        <item>hi_IN</item>
+        <item>tr</item>
+        <item>af</item>
+        <item>am</item>
+        <item>zh_TW</item>
+        <item>zh_CN</item>
+        <item>cs</item>
+        <item>es</item>
+        <item>es_LA</item>
+        <item>fr</item>
+        <item>de</item>
+        <item>el</item>
+        <item>iw</item>
+        <item>it</item>
+        <item>in</item>
+        <item>ja</item>
+        <item>ko</item>
+        <item>ku_TR</item>
+        <item>hu</item>
+        <item>fa</item>
+        <item>pt_PT</item>
+        <item>pt_BR</item>
+        <item>ru</item>
+        <item>pl</item>
+        <item>sk</item>
+        <item>sr</item>
+        <item>uk</item>
+        <item>vi</item>
+        <item>ar</item>
+    </array>
+    <array name="open_external_app_array">
+        <item>@string/always_ask</item>
+        <item>@string/action_allow</item>
+        <item>@string/action_block</item>
+    </array>
+    <array name="pref_back_button_long_press_titles">
+        <item>@string/agent_default</item>
+        <item>@string/close_tab</item>
+        <item>@string/close_other_tabs</item>
+        <item>@string/close_all_tabs</item>
+        <item>@string/close_all_tabs_exit</item>
+        <item>@string/remember_tabs_exit_browser</item>
+        <item>@string/show_url_stack</item>
+        <item>@string/return_to_idm</item>
+        <item>@string/reload_all_tabs</item>
+        <item>@string/load_all_lazy_tabs</item>
+    </array>
+    <array name="pref_back_button_long_press_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+    </array>
+    <array name="pref_back_button_press_titles">
+        <item>@string/do_nothing</item>
+        <item>@string/back_button_behaviour_desc</item>
+        <item>@string/close_all_tabs_exit</item>
+        <item>@string/remember_tabs_exit_browser</item>
+        <item>@string/return_to_idm</item>
+    </array>
+    <array name="pref_back_button_press_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </array>
+    <array name="pref_encrypt_connection_titles">
+        <item>@string/prefer_encryption</item>
+        <item>@string/require_encryption</item>
+        <item>@string/disable_encryption</item>
+    </array>
+    <array name="pref_encrypt_connection_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </array>
+    <array name="pref_encrypt_level_titles">
+        <item>@string/both</item>
+        <item>@string/both_prefer_full_stream</item>
+        <item>@string/handshake_only</item>
+        <item>@string/full_stream_only</item>
+    </array>
+    <array name="pref_encrypt_level_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </array>
+    <array name="pref_ha_titles">
+        <item>@string/left</item>
+        <item>@string/center</item>
+        <item>@string/right</item>
+    </array>
+    <array name="pref_ha_values">
+        <item>0</item>
+        <item>2</item>
+        <item>1</item>
+    </array>
+    <array name="pref_popup_titles">
+        <item>@string/agent_default</item>
+        <item>@string/popup_blocker_option_1</item>
+        <item>@string/popup_blocker_option_2</item>
+        <item>@string/popup_blocker_option_3</item>
+        <item>@string/popup_blocker_option_4</item>
+        <item>@string/popup_blocker_option_5</item>
+    </array>
+    <array name="pref_popup_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </array>
+    <array name="pref_proxy_provider_titles">
+        <item>@string/action_manual</item>
+        <item>Orbot</item>
+        <item>I2P</item>
+    </array>
+    <array name="pref_proxy_provider_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </array>
+    <array name="pref_proxy_titles">
+        <item>NONE</item>
+        <item>HTTP/HTTPS</item>
+        <item>SOCKS4</item>
+        <item>SOCKS5</item>
+    </array>
+    <array name="pref_proxy_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </array>
+    <array name="pref_theme_titles">
+        <item>@string/theme_light</item>
+        <item>@string/theme_dark</item>
+        <item>@string/theme_light_custom</item>
+        <item>@string/theme_dark_custom</item>
+    </array>
+    <array name="pref_theme_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </array>
+    <array name="pref_torrent_hash_piece_size_titles">
+        <item>@string/off</item>
+        <item>256 KB</item>
+        <item>512 KB</item>
+        <item>1 MB</item>
+        <item>2 MB</item>
+        <item>4 MB</item>
+        <item>8 MB</item>
+        <item>16 MB</item>
+    </array>
+    <array name="pref_torrent_hash_piece_size_values">
+        <item>0</item>
+        <item>262144</item>
+        <item>524288</item>
+        <item>1048576</item>
+        <item>2097152</item>
+        <item>4194304</item>
+        <item>8388608</item>
+        <item>16777216</item>
+    </array>
+    <array name="pref_torrent_merge_buffer_size_titles">
+        <item>@string/off</item>
+        <item>64 KB</item>
+        <item>128 KB</item>
+        <item>256 KB</item>
+        <item>512 KB</item>
+        <item>1 MB</item>
+        <item>2 MB</item>
+        <item>4 MB</item>
+    </array>
+    <array name="pref_torrent_merge_buffer_size_values">
+        <item>0</item>
+        <item>65536</item>
+        <item>131072</item>
+        <item>262144</item>
+        <item>524288</item>
+        <item>1048576</item>
+        <item>2097152</item>
+        <item>4194304</item>
+    </array>
+    <array name="pref_va_titles">
+        <item>@string/top</item>
+        <item>@string/center</item>
+        <item>@string/bottom</item>
+    </array>
+    <array name="pref_va_values">
+        <item>0</item>
+        <item>2</item>
+        <item>1</item>
+    </array>
+    <array name="pref_website_permission_titles">
+        <item>@string/action_block</item>
+        <item>@string/always_ask</item>
+    </array>
+    <array name="pref_website_permission_values">
+        <item>0</item>
+        <item>-1</item>
+    </array>
+    <array name="proxy_choices_array">
+        <item>None</item>
+        <item>Orbot</item>
+        <item>I2P</item>
+        <item>Manual</item>
+    </array>
+    <array name="recurrence_freq">
+        <item>REPEAT HOURLY</item>
+        <item>REPEAT DAILY</item>
+        <item>REPEAT WEEKLY</item>
+        <item>REPEAT MONTHLY</item>
+        <item>REPEAT YEARLY</item>
+    </array>
+    <array name="repeat_by_nth_fri">
+        <item>on every first Friday</item>
+        <item>on every second Friday</item>
+        <item>on every third Friday</item>
+        <item>on every fourth Friday</item>
+        <item>on every last Friday</item>
+    </array>
+    <array name="repeat_by_nth_mon">
+        <item>on every first Monday</item>
+        <item>on every second Monday</item>
+        <item>on every third Monday</item>
+        <item>on every fourth Monday</item>
+        <item>on every last Monday</item>
+    </array>
+    <array name="repeat_by_nth_sat">
+        <item>on every first Saturday</item>
+        <item>on every second Saturday</item>
+        <item>on every third Saturday</item>
+        <item>on every fourth Saturday</item>
+        <item>on every last Saturday</item>
+    </array>
+    <array name="repeat_by_nth_sun">
+        <item>on every first Sunday</item>
+        <item>on every second Sunday</item>
+        <item>on every third Sunday</item>
+        <item>on every fourth Sunday</item>
+        <item>on every last Sunday</item>
+    </array>
+    <array name="repeat_by_nth_thurs">
+        <item>on every first Thursday</item>
+        <item>on every second Thursday</item>
+        <item>on every third Thursday</item>
+        <item>on every fourth Thursday</item>
+        <item>on every last Thursday</item>
+    </array>
+    <array name="repeat_by_nth_tues">
+        <item>on every first Tuesday</item>
+        <item>on every second Tuesday</item>
+        <item>on every third Tuesday</item>
+        <item>on every fourth Tuesday</item>
+        <item>on every last Tuesday</item>
+    </array>
+    <array name="repeat_by_nth_wed">
+        <item>on every first Wednesday</item>
+        <item>on every second Wednesday</item>
+        <item>on every third Wednesday</item>
+        <item>on every fourth Wednesday</item>
+        <item>on every last Wednesday</item>
+    </array>
+    <array name="reverse_image_search">
+        <item>@string/powered_by_google</item>
+        <item>@string/powered_by_sogou</item>
+    </array>
+    <array name="show_message_x_blocked_array">
+        <item>@string/popup</item>
+        <item>@string/action_new_tab</item>
+        <item>@string/action_download</item>
+        <item>@string/load_url</item>
+        <item>@string/open_external_app</item>
+        <item>@string/camera_access</item>
+        <item>@string/microphone_access</item>
+        <item>@string/location</item>
+    </array>
+    <array name="suggestions">
+        <item>@string/powered_by_google</item>
+        <item>@string/powered_by_duck</item>
+        <item>@string/powered_by_baidu</item>
+        <item>@string/search_suggestions_off</item>
+    </array>
+    <array name="text_size">
+        <item>@string/size_largest</item>
+        <item>@string/size_large</item>
+        <item>@string/size_normal</item>
+        <item>@string/size_small</item>
+        <item>@string/size_smallest</item>
+    </array>
+    <array name="themes">
+        <item>@string/light_theme</item>
+        <item>@string/dark_theme</item>
+        <item>@string/black_theme</item>
+    </array>
+    <array name="timezone_rename_ids">
+        <item>Australia/Darwin</item>
+        <item>Australia/Adelaide</item>
+        <item>Australia/Brisbane</item>
+        <item>Australia/Sydney</item>
+        <item>America/Dawson_Creek</item>
+        <item>America/Regina</item>
+        <item>America/Atikokan</item>
+        <item>America/Blanc-Sablon</item>
+        <item>Pacific/Honolulu</item>
+        <item>America/Adak</item>
+        <item>America/Metlakatla</item>
+        <item>America/Phoenix</item>
+        <item>America/Tijuana</item>
+        <item>America/Ojinaga</item>
+        <item>America/Matamoros</item>
+        <item>America/Hermosillo</item>
+        <item>Africa/Juba</item>
+        <item>America/Kralendijk</item>
+        <item>America/Lower_Princes</item>
+        <item>Europe/Minsk</item>
+        <item>Europe/Kaliningrad</item>
+        <item>America/Porto_Velho</item>
+        <item>America/Belem</item>
+    </array>
+    <array name="timezone_rename_labels">
+        <item>Australian Central - NT</item>
+        <item>Australian Central - SA</item>
+        <item>Australian Eastern - QLD</item>
+        <item>Australian Eastern - NSW</item>
+        <item>Mountain Standard - Dawson Creek</item>
+        <item>Central Standard - Saskatchewan</item>
+        <item>Eastern Standard - Atikokan</item>
+        <item>Atlantic Standard - Quebec</item>
+        <item>Hawaii-Aleutian - Hawaii</item>
+        <item>Hawaii-Aleutian - Alaska</item>
+        <item>Pacific Standard - Metlakatla</item>
+        <item>Mountain Standard - Arizona</item>
+        <item>Pacific - Baja California</item>
+        <item>Mountain - Chihuahua</item>
+        <item>Central - Tamaulipas</item>
+        <item>Mountain - Sonora</item>
+        <item>East Africa Time</item>
+        <item>Atlantic Standard Time</item>
+        <item>Atlantic Standard Time</item>
+        <item>Eastern European Time</item>
+        <item>Kaliningrad Time</item>
+        <item>Amazon - Rondônia</item>
+        <item>Brasilia - Pará</item>
+    </array>
+    <array name="url_content_array">
+        <item>@string/title_domain</item>
+        <item>@string/hint_url</item>
+        <item>@string/hint_title</item>
+        <item>@string/url_no_http_https_www</item>
+        <item>@string/domain_no_http_https_www</item>
+    </array>
+    <array name="user_agent">
+        <item>@string/agent_default</item>
+        <item>@string/agent_desktop</item>
+        <item>@string/agent_mobile</item>
+        <item>@string/agent_custom</item>
+    </array>
+    <array name="webview_dark_mode_titles">
+        <item>@string/based_on_theme</item>
+        <item>@string/always_on</item>
+        <item>@string/always_off</item>
+    </array>
+    <array name="webview_dark_mode_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </array>
+</resources>

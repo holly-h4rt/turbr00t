@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<preference-headers xmlns:android="http://schemas.android.com/apk/res/android">
+    <header
+        android:icon="?attr/generalIcon"
+        android:title="@string/settings_general"
+        android:fragment="idm.internet.download.manager.IDMSettingsActivity$GeneralPreferenceFragment"/>
+    <header
+        android:icon="?attr/automationIcon"
+        android:title="@string/automation"
+        android:fragment="idm.internet.download.manager.IDMSettingsActivity$AutomationPreferenceFragment"/>
+    <header
+        android:icon="?attr/notificationIcon"
+        android:title="@string/notification_settings"
+        android:fragment="idm.internet.download.manager.IDMSettingsActivity$NotificationPreferenceFragment"/>
+    <header
+        android:icon="?attr/retryIcon"
+        android:title="@string/retry_settings"
+        android:fragment="idm.internet.download.manager.IDMSettingsActivity$RetryPreferenceFragment"/>
+    <header
+        android:icon="?attr/proxyIcon"
+        android:title="@string/proxy_settings"
+        android:fragment="idm.internet.download.manager.IDMSettingsActivity$ProxyPreferenceFragment"/>
+    <header
+        android:icon="?attr/advancedIcon"
+        android:title="@string/settings_advanced"
+        android:fragment="idm.internet.download.manager.IDMSettingsActivity$AdvancePreferenceFragment"/>
+    <header
+        android:icon="?attr/overlayIcon"
+        android:title="@string/overlay_notification_window"
+        android:fragment="idm.internet.download.manager.IDMSettingsActivity$OverlayPreferenceFragment"/>
+    <header
+        android:icon="?attr/browserIcon"
+        android:title="@string/browser_settings"
+        android:fragment="idm.internet.download.manager.IDMSettingsActivity$BrowserPreferenceFragment"/>
+</preference-headers>

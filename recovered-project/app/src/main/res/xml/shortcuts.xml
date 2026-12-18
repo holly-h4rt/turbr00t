@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:icon="@drawable/shortcut_settings"
+        android:enabled="true"
+        android:shortcutId="settings_idm_plus"
+        android:shortcutShortLabel="@string/settings"
+        android:shortcutLongLabel="@string/settings">
+        <intent
+            android:targetPackage="com.turbr00t.idm"
+            android:action="android.intent.action.VIEW"
+            android:targetClass="idm.internet.download.manager.IDMSettingsActivity"/>
+    </shortcut>
+    <shortcut
+        android:icon="@drawable/shortcut_new_incognito_tab"
+        android:enabled="true"
+        android:shortcutId="action_incognito_idm_plus"
+        android:shortcutShortLabel="@string/action_incognito"
+        android:shortcutLongLabel="@string/action_incognito">
+        <intent
+            android:targetPackage="com.turbr00t.idm"
+            android:action="android.intent.action.VIEW"
+            android:targetClass="acr.browser.lightning.activity.IncognitoBrowserNewTabLauncherInternal"/>
+    </shortcut>
+    <shortcut
+        android:icon="@drawable/shortcut_new_tab"
+        android:enabled="true"
+        android:shortcutId="action_new_tab_idm_plus"
+        android:shortcutShortLabel="@string/action_new_tab"
+        android:shortcutLongLabel="@string/action_new_tab">
+        <intent
+            android:targetPackage="com.turbr00t.idm"
+            android:action="android.intent.action.VIEW"
+            android:targetClass="acr.browser.lightning.activity.NormalBrowserNewTabLauncherInternal"/>
+    </shortcut>
+</shortcuts>
